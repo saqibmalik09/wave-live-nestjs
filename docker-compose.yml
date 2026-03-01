@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+
+  nestjs:
+    image: node:20
+    container_name: wave_nestjs
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npm run start"
+    ports:
+      - "5000:3000"
+    networks:
+      - wave_network
+
+networks:
+  wave_network:
+    external: true
